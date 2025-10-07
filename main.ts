@@ -7,8 +7,15 @@ input.onButtonEvent(Button.AB, input.buttonEventClick(), function () {
         basic.showNumber(Wert)
     }
 })
-input.onButtonEvent(Button.B, input.buttonEventClick(), function () {
-	
-})
 let Laermpegel: number[] = []
 Laermpegel = []
+let Ort = 1
+basic.forever(function () {
+    if (input.soundLevel() <= 85) {
+        basic.setLedColor(0x00ff00)
+    } else if (input.soundLevel() <= 170) {
+        basic.setLedColor(0xff8000)
+    } else if (input.soundLevel() >= 170) {
+        basic.setLedColor(0xff0000)
+    }
+})
